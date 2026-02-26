@@ -6,7 +6,8 @@ let a = 0, b = 0;
 function generarCaptcha() {
   a = Math.floor(Math.random() * 9) + 1;
   b = Math.floor(Math.random() * 9) + 1;
-  document.getElementById("captchaPregunta").textContent = `Verificación: ${a} + ${b} = ?`;
+  document.getElementById("captchaPregunta").textContent =
+    `Verificación: ${a} + ${b} = ?`;
 }
 generarCaptcha();
 
@@ -74,9 +75,43 @@ form.addEventListener("submit", async (e) => {
     return;
   }
 
-  statusEl.textContent = "Cuenta creada correctamente.";
-  form.reset();
-  generarCaptcha();
+  // 🔥 AQUÍ ESTÁ LO QUE FALTABA: enviar al backend
+
+  const data = {
+    nombre: document.getElementById("nombre").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    telefono: document.getElementById("telefono").value.trim(),
+    password,
+    password2,
+    terminos: document.getElementById("terminos").checked,
+    website: document.getElementById("website").value.trim(),
+    captcha,
+    captchaExpected: a + b
+  };
+
+  try {
+    const res = await fetch("/api/register", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(data)
+    });
+
+    const result = await res.json();
+
+    if (!res.ok) {
+      Object.entries(result.errors || {}).forEach(([field, msg]) => {
+        showError(field, msg);
+      });
+      statusEl.textContent = result.message;
+    } else {
+      statusEl.textContent = "Cuenta creada correctamente.";
+      form.reset();
+      generarCaptcha();
+    }
+
+  } catch (error) {
+    statusEl.textContent = "Error de conexión con el servidor.";
+  }
 });
 
 /* ===== Toggle independiente ===== */
@@ -84,7 +119,6 @@ document.querySelectorAll(".toggle-password").forEach(toggle => {
   toggle.addEventListener("click", function () {
     const targetId = this.getAttribute("data-target");
     const input = document.getElementById(targetId);
-
     input.type = input.type === "password" ? "text" : "password";
   });
 });
