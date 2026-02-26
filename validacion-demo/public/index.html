@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Registro Seguro</title>
+<link rel="stylesheet" href="./styles.css"/>
+</head>
+<body>
+
+<main class="card">
+<h1>Crear Cuenta</h1>
+<p>Validación FrontEnd + BackEnd + Verificación Humana</p>
+
+<form id="formRegistro" novalidate>
+
+<label>
+Nombre completo *
+<input 
+  id="nombre" 
+  name="nombre" 
+  type="text" 
+  required 
+  maxlength="40"
+  pattern="^[A-Za-zÁÉÍÓÚáéíóúÑñ\s]+$"
+  placeholder="Ejemplo: Ana María Pérez"/>
+<small class="error" data-error-for="nombre"></small>
+</label>
+
+<label>
+Correo electrónico *
+<input 
+  id="email" 
+  name="email" 
+  type="email" 
+  required
+  placeholder="ejemplo@correo.com"/>
+<small class="error" data-error-for="email"></small>
+</label>
+
+<label>
+Teléfono *
+<input 
+  id="telefono" 
+  name="telefono" 
+  type="tel" 
+  required 
+  pattern="^\d{10}$"
+  placeholder="4421234567 (10 dígitos)"/>
+<small class="error" data-error-for="telefono"></small>
+</label>
+
+<label>
+Contraseña *
+<div class="password-wrapper">
+  <input 
+    id="password" 
+    name="password" 
+    type="password" 
+    required
+    pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$"
+    placeholder="Mínimo 8 caracteres, mayús, número y símbolo"/>
+  <span class="toggle-password" data-target="password">
+    👁
+  </span>
+</div>
+<small class="error" data-error-for="password"></small>
+</label>
+
+<label>
+Confirmar contraseña *
+<div class="password-wrapper">
+  <input 
+    id="password2" 
+    name="password2" 
+    type="password" 
+    required
+    placeholder="Repite tu contraseña"/>
+  <span class="toggle-password" data-target="password2">
+    👁
+  </span>
+</div>
+<small class="error" data-error-for="password2"></small>
+</label>
+
+<div class="terms-container">
+<label class="checkbox">
+<input id="terminos" name="terminos" type="checkbox" required/>
+Acepto los <a href="#">Términos y Política de Privacidad</a>
+</label>
+<small class="error" data-error-for="terminos"></small>
+</div>
+
+<div class="honeypot">
+<input id="website" name="website" type="text"/>
+</div>
+
+<section class="captcha">
+<span id="captchaPregunta"></span>
+<input id="captcha" name="captcha" type="text" required placeholder="Resultado"/>
+<small class="error" data-error-for="captcha"></small>
+</section>
+
+<button type="submit">Crear cuenta</button>
+
+<div id="status"></div>
+
+</form>
+</main>
+
+<script src="./app.js"></script>
+</body>
+</html>
